@@ -1,0 +1,275 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { t, localPath, getLangPaths } from "../../i18n/index";
+
+export const getStaticPaths = () =>
+  getLangPaths().map(({ lang }) => ({ params: { lang } }));
+
+const { lang } = Astro.params;
+const isZh = lang === "zh";
+
+// Customer-facing translation of the approved Industry 5.0 five-year
+// strategy (docs/strategy/KeyVA-Industry5-5-Year-Strategy.md, CEO-approved
+// 2026-12-06). Internal gaps (single-source materials, channel data, P1–P10)
+// are deliberately NOT published here — see docs/strategy/CEO-APPROVAL.md.
+
+const pillars = [
+  {
+    id: "human",
+    label: isZh ? "以人为本" : "Human-Centric",
+    title: isZh ? "数据闭环 + 人机协同" : "Data loop + human-machine teamwork",
+    body: isZh
+      ? "让工程师与操作员用运行数据做决策，而不是凭经验猜测。阀门全生命周期数据平台 + 故障案例库，把 20 多年的工程经验沉淀为组织资产；数字孪生与在线监测让每一次维护都有数据依据。"
+      : "Let engineers and operators decide on running data, not guesswork. A full-lifecycle data platform and failure-case library turn 20+ years of engineering experience into organisational assets; digital twins and online monitoring make every maintenance decision data-backed.",
+    points: isZh
+      ? [
+          "全生命周期数据平台：阀门运行数据 + 故障案例库",
+          "数字孪生与在线监测：振动 / 温度 / 泄漏预警",
+          "知识资产组织化：经验从个人到组织",
+        ]
+      : [
+          "Full-lifecycle data platform: valve operating data + failure-case library",
+          "Digital twin & online monitoring: vibration / temperature / leak alerts",
+          "Organisational knowledge: experience moves from individuals to the company",
+        ],
+  },
+  {
+    id: "sustainability",
+    label: isZh ? "可持续" : "Sustainable",
+    title: isZh ? "低碳材料 + 再制造" : "Low-carbon materials + remanufacturing",
+    body: isZh
+      ? "durability 与可持续天然同源：让阀门活得更久，本身就是最大的减碳。旧阀返厂再制造延长寿命、降低全生命周期碳足迹；关键型号提供 LCA 碳足迹数据，对标双碳目标与出口合规（CBAM）。"
+      : "Durability and sustainability share one root: making a valve last longer is itself the biggest carbon saving. Returned valves are remanufactured to extend life and cut lifecycle carbon; key models carry LCA carbon-footprint data aligned with dual-carbon goals and export compliance (CBAM).",
+    points: isZh
+      ? [
+          "再制造业务线：返厂大修 / 再制造，延长寿命 + 降碳",
+          "关键型号全生命周期碳足迹（LCA）数据",
+          "低碳合金与可回收材料，对标 CBAM 出口合规",
+        ]
+      : [
+          "Remanufacturing line: factory overhaul / rebuild — longer life, lower carbon",
+          "Lifecycle carbon footprint (LCA) data for key models",
+          "Low-carbon alloys and recyclable materials, aligned with CBAM compliance",
+        ],
+  },
+  {
+    id: "resilience",
+    label: isZh ? "韧性" : "Resilient",
+    title: isZh ? "双区域网络 + 模块化在线维修" : "Dual-region network + modular in-line repair",
+    body: isZh
+      ? "关键工况不允许单点失效。KEYVA 以纽约、伯明翰、上海三大 OSSC 与休斯敦工厂构建双区域韧性网络；RB-3P 三片式快关球阀的内件在线更换能力，让维护不再等于停机。关键材料多源合格 + 认证壁垒，构成供应链与品质的双重护城河。"
+      : "Critical service admits no single point of failure. KEYVA builds a dual-region resilience network on its three OSSC sites — New York, Birmingham, Shanghai — plus the Houston plant; the RB-3P's in-line replaceable trim means maintenance no longer means downtime. Multi-sourced qualified materials and certification moats form a double moat of supply security and quality.",
+    points: isZh
+      ? [
+          "三大 OSSC + 休斯敦工厂：NY→中东/北美，伯明翰→欧洲，中国=制造与国产替代",
+          "RB-3P 内件在线更换：跨产品线标准能力，减少停机损失",
+          "关键材料多源合格 + TS/ISO/CE/ASME 认证壁垒持续加高",
+        ]
+      : [
+          "Three OSSC sites + Houston plant: NY→Middle East/N. America, Birmingham→Europe, China = manufacturing & localisation",
+          "RB-3P in-line trim replacement: a cross-line standard capability that cuts downtime losses",
+          "Multi-sourced qualified critical materials + ever-higher TS/ISO/CE/ASME certification moats",
+        ],
+  },
+];
+
+const roadmap = [
+  {
+    phase: isZh ? "第一阶段 · 2026–2027" : "Phase 1 · 2026–2027",
+    title: isZh ? "数据与叙事地基" : "Data & narrative foundation",
+    items: isZh
+      ? [
+          "durability 第三方耐久数据与 TCO 模型，品牌叙事统一",
+          "关键合金多源合格与采购保障体系",
+          "英文门户与重大项目案例库（国际市场前置）",
+          "故障案例库与内部知识 Wiki 启动",
+          "在线监测 / 数字孪生 MVP：1 个旗舰型号试点",
+        ]
+      : [
+          "Third-party durability data and a TCO model behind the durability claim",
+          "Multi-sourced qualification and procurement assurance for critical alloys",
+          "English portal and a major-project case library (international front-run)",
+          "Failure-case library and internal knowledge wiki launched",
+          "Online-monitoring / digital-twin MVP piloted on one flagship model",
+        ],
+  },
+  {
+    phase: isZh ? "第二阶段 · 2027–2028" : "Phase 2 · 2027–2028",
+    title: isZh ? "平台化与可持续上线" : "Platform & sustainability go-live",
+    items: isZh
+      ? [
+          "全生命周期数据平台打通：数据回传闭环",
+          "再制造业务线上线：返厂大修 / 再制造 + 碳数据",
+          "低碳合金线与关键型号 LCA 碳足迹发布",
+          "研发→交付全链路数字化，配置快照可追溯",
+          "数字孪生 / 预测性维护产品化 + 首个订阅服务合同",
+        ]
+      : [
+          "Full-lifecycle data platform connected: closed data-return loop",
+          "Remanufacturing line live: factory overhaul / rebuild + carbon data",
+          "Low-carbon alloy line and LCA carbon-footprint publication for key models",
+          "R&D-to-delivery fully digitised: configuration snapshots fully traceable",
+          "Digital twin / predictive maintenance productised + first subscription contracts",
+        ],
+  },
+  {
+    phase: isZh ? "第三阶段 · 2029–2031" : "Phase 3 · 2029–2031",
+    title: isZh ? "平台变现与双区域" : "Platform monetisation & dual region",
+    items: isZh
+      ? [
+          "全生命周期服务组合成型：阀门 + 监测 + 再制造 + 备件订阅",
+          "NY / 伯明翰 OSSC 实质激活，中东 / 欧洲首批国际项目",
+          "产品线延伸：方形阀口 IP → 更多阀型 + 阀与执行器整包",
+          "可持续认证与碳足迹成为投标标准能力",
+          "认证壁垒持续加高：核级及相邻领域延伸",
+        ]
+      : [
+          "Full-lifecycle service portfolio in place: valve + monitoring + remanufacture + spares subscription",
+          "NY / Birmingham OSSC sites fully activated; first international projects in the Middle East / Europe",
+          "Product-line extension: square-bore IP → more valve types + valve-and-actuator packages",
+          "Sustainability certification and carbon footprint become a standard bid capability",
+          "Certification moats raised further: extension toward nuclear-adjacent scope",
+        ],
+  },
+];
+
+const commitments = isZh
+  ? [
+      "安全高于一切：产品能力与再制造 / 监测节奏服从认证周期，任何变更走原有质量程序。",
+      "durability 是可验证的承诺：第三方耐久数据与 TCO 模型让“多撑 3–5 年”有据可查。",
+      "每一步都可追溯：研发→采购→制造→测试→交付全链路数字化。",
+    ]
+  : [
+      "Safety first: product capability and remanufacture / monitoring cadence follow certification cycles; every change goes through the existing quality process.",
+      "Durability is a verifiable promise: third-party durability data and a TCO model put “3–5 years longer” on the record.",
+      "Every step is traceable: R&D → procurement → manufacturing → testing → delivery, fully digitised.",
+    ];
+---
+
+<BaseLayout lang={lang} title={isZh ? "五年战略 · 工业 5.0" : "Five-Year Strategy · Industry 5.0"}
+  description={
+    isZh
+      ? "KEYVA 工业 5.0 五年战略（2026–2031）：把 durability 升级为全生命周期服务、数字孪生与可持续平台。"
+      : "KEYVA's Industry 5.0 five-year strategy (2026–2031): upgrading durability into a full-lifecycle service, digital-twin and sustainability platform."
+  }>
+  <section class="bg-neutral-100 py-14">
+    <div class="container-site">
+      <h1 class="font-display text-4xl font-extrabold text-brand-primary">
+        {isZh ? "五年战略：从关键阀门到关键价值平台" : "Five-Year Strategy: from key valves to a key-value platform"}
+      </h1>
+      <p class="mt-3 max-w-3xl text-lg text-neutral-600">
+        {isZh
+          ? "工业 5.0 要求制造从“效率驱动”转向“以人为本 + 可持续 + 韧性”。KEYVA 的 durability 护城河、安全认证体系与全球 OSSC 布局，正是这三大支柱的现成素材。2026–2031，我们把已有的优势翻译成工业 5.0 语言。"
+          : "Industry 5.0 asks manufacturing to move from efficiency-driven to human-centric, sustainable and resilient. KEYVA's durability moat, safety-certification system and global OSSC footprint are ready-made material for those three pillars. From 2026 to 2031 we translate our existing strengths into Industry 5.0 terms."}
+      </p>
+    </div>
+  </section>
+
+  <!-- North star -->
+  <section class="py-16" aria-labelledby="northstar-heading">
+    <div class="container-site">
+      <h2 id="northstar-heading" class="font-display text-2xl font-bold text-brand-primary">
+        {isZh ? "北极星" : "North star"}
+      </h2>
+      <p class="mt-4 max-w-3xl leading-relaxed text-neutral-600">
+        {isZh
+          ? "成为“在最严苛工况下、全生命周期最省 TCO、且可被数字孪生与可持续材料背书”的 severe-service 阀门平台。收入从一次性阀门销售，走向“阀门 + 服务订阅 + 再制造”的组合；护城河从“认证/IP”走向“认证/IP + 全生命周期数据 + 可持续 + 韧性网络”。"
+          : "To become the severe-service valve platform that delivers the lowest full-lifecycle TCO in the harshest service — backed by digital twins and sustainable materials. Revenue moves from one-off valve sales to a “valve + service subscription + remanufacture” mix; the moat moves from certification/IP to certification/IP + full-lifecycle data + sustainability + a resilient network."}
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {[
+          isZh ? "从卖阀门 → 卖全生命周期结果" : "Selling valves → selling lifecycle outcomes",
+          isZh ? "从“多撑 3–5 年” → 可证明 · 可监测 · 可持续" : "From “3–5 years longer” → provable, monitorable, sustainable",
+          isZh ? "从中国主导 → 双区域韧性网络" : "From China-led → a dual-region resilient network",
+        ].map((s) => (
+          <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+            <p class="font-display text-base font-semibold text-brand-primary">{s}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Three pillars -->
+  <section class="bg-neutral-100 py-16" aria-labelledby="pillars-heading">
+    <div class="container-site">
+      <h2 id="pillars-heading" class="font-display text-2xl font-bold text-brand-primary">
+        {isZh ? "三大战略支柱" : "Three strategic pillars"}
+      </h2>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {pillars.map((p) => (
+          <div class="flex flex-col rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">{p.label}</p>
+            <h3 class="mt-2 font-display text-xl font-bold text-brand-primary">{p.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-neutral-600">{p.body}</p>
+            <ul class="mt-4 space-y-2 text-sm text-neutral-600">
+              {p.points.map((pt) => (
+                <li class="flex gap-2">
+                  <span class="mt-1 text-brand-accent" aria-hidden="true">▸</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="py-16" aria-labelledby="roadmap-heading">
+    <div class="container-site">
+      <h2 id="roadmap-heading" class="font-display text-2xl font-bold text-brand-primary">
+        {isZh ? "五年路线图" : "Five-year roadmap"}
+      </h2>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {roadmap.map((ph) => (
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">{ph.phase}</p>
+            <h3 class="mt-1 font-display text-lg font-bold text-brand-primary">{ph.title}</h3>
+            <ul class="mt-4 space-y-2 text-sm text-neutral-600">
+              {ph.items.map((it) => (
+                <li class="flex gap-2">
+                  <span class="mt-1 text-brand-accent" aria-hidden="true">▸</span>
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Commitments -->
+  <section class="bg-brand-primary py-16 text-white" aria-labelledby="commit-heading">
+    <div class="container-site">
+      <h2 id="commit-heading" class="font-display text-2xl font-bold">
+        {isZh ? "我们对客户的承诺" : "Our commitments to customers"}
+      </h2>
+      <ul class="mt-6 max-w-3xl space-y-3 text-neutral-200">
+        {commitments.map((c) => (
+          <li class="flex gap-3">
+            <span class="mt-1 text-brand-highlight" aria-hidden="true">▸</span>
+            <span>{c}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-neutral-100 py-14 text-center">
+    <div class="container-site">
+      <h2 class="font-display text-2xl font-bold text-brand-primary">
+        {isZh ? "想知道战略如何落到您的装置？" : "Want to see how this lands on your unit?"}
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-neutral-600">
+        {isZh
+          ? "从选型、数字孪生试点到再制造方案 — 与我们的工程师直接谈。"
+          : "From selection and digital-twin pilots to remanufacturing programmes — talk to our engineers directly."}
+      </p>
+      <a href={localPath(lang, "/contact/")} class="btn-primary mt-6">{t(lang, "nav.inquiry")}</a>
+    </div>
+  </section>
+</BaseLayout>
