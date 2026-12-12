@@ -7,9 +7,10 @@ overrides:
   "@fastify/busboy": ">=3.2.1"
   undici: ">=6.29.1"
 
-# pnpm 10+ requires dependency build scripts to be allow-listed here
-# (moved out of .npmrc `only-built-dependencies[]`, which pnpm 12 ignores).
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - workerd
+# pnpm 11+ requires dependency build scripts to be allow-listed here as
+# `allowBuilds` (replaced pnpm 10's `onlyBuiltDependencies`, which pnpm 12
+# silently ignores; .npmrc `only-built-dependencies[]` likewise).
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
