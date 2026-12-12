@@ -1,14 +1,8 @@
-packages:
-  - "."
-
-# pnpm 11: approve build scripts for all dependencies that need them.
-# esbuild, sharp, and workerd have postinstall/build scripts that are
-# required for the project to function. The default pnpm 11 security
-# mode rejects these with ERR_PNPM_IGNORED_BUILDS, which is what was
-# breaking the CI "Install dependencies" step.
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - workerd
-
-dangerouslyAllowAllBuilds: true
+# pnpm settings (pnpm 12 home for overrides — EYWA-211 security gate).
+# Overrides pin patched transitive-dependency versions; the astro/@astrojs
+# framework-level findings need a major upgrade and are tracked separately.
+overrides:
+  sharp: ">=0.35.0"
+  ws: ">=8.23.0"
+  "@fastify/busboy": ">=3.2.1"
+  undici: ">=6.29.1"
